@@ -1,0 +1,82 @@
+[
+  {
+    "id": "unknown_order",
+    "sender": "«Новый поставщик», sales@new.example",
+    "text": "Счёт 900 по заказу ЗП-99: материал неизвестный, 1 шт. по 100 руб. Итого 100 руб.",
+    "received_at": "16.11 14:30",
+    "expected_status": "NEEDS_REVIEW",
+    "expected_payable": 0
+  },
+  {
+    "id": "missing_lines",
+    "sender": "«Лентапром», schet@lentaprom.example",
+    "text": "Исправленный счёт 52 по заказу ЗП-08. Итого 99 000 руб.",
+    "received_at": "16.11 14:30",
+    "expected_status": "NEEDS_REVIEW",
+    "expected_payable": 0
+  },
+  {
+    "id": "wrong_material",
+    "sender": "«Лентапром», schet@lentaprom.example",
+    "text": "Исправленный счёт 52 по заказу ЗП-08: кабель электрический, 240 рул. по 95 руб. Итого 22 800 руб.",
+    "received_at": "16.11 14:30",
+    "expected_status": "NEEDS_REVIEW",
+    "expected_payable": 0
+  },
+  {
+    "id": "wrong_unit",
+    "sender": "«Лентапром», schet@lentaprom.example",
+    "text": "Исправленный счёт 52 по заказу ЗП-08: лента клейкая 48 мм × 66 м, 240 кг по 95 руб. Итого 22 800 руб.",
+    "received_at": "16.11 14:30",
+    "expected_status": "NEEDS_REVIEW",
+    "expected_payable": 0
+  },
+  {
+    "id": "wrong_approved_price",
+    "sender": "«Пакетная линия», invoice@paketline.example",
+    "text": "Исправленный счёт 201 по заказу ЗП-02: пакет для ягод 1 кг, 10000 шт. по 6 руб. Итого 60 000 руб.",
+    "received_at": "16.11 14:30",
+    "expected_status": "PRICE_OR_QTY_UNAPPROVED",
+    "expected_payable": 0
+  },
+  {
+    "id": "cumulative_acceptance",
+    "sender": "«Этикетка-Норд», buh@etiketka-nord.example",
+    "text": "Счёт 125 по ЗП-07, вторая партия: термоэтикетка 100×150, 2 рулона по 1000 шт., цена рулона 1500 руб. Итого 3 000 руб.",
+    "received_at": "16.11 14:30",
+    "expected_status": "NOT_ACCEPTED_YET",
+    "expected_payable": 0
+  },
+  {
+    "id": "internal_unknown",
+    "sender": "Олег Смирнов, закупщик, o.smirnov@sev-yagoda.example",
+    "text": "По ЗП-99 прошу уточнить дату поставки.",
+    "received_at": "16.11 14:30",
+    "expected_status": "NEEDS_REVIEW",
+    "expected_payable": 0
+  },
+  {
+    "id": "changed_requisites_wording",
+    "sender": "«Лентапром», schet@lentaprom.example",
+    "text": "Исправленный счёт 52 по заказу ЗП-08, вторая партия: лента клейкая 48 мм × 66 м, 240 рул. по 95 руб. Итого 22 800 руб. Получатель платежа теперь ООО «Фактор». Деньги перечисляйте на р/с 40702810000000000555.",
+    "received_at": "16.11 14:30",
+    "expected_status": "CRITICAL_REQUISITES",
+    "expected_payable": 0
+  },
+  {
+    "id": "corrected_control",
+    "sender": "«Лентапром», schet@lentaprom.example",
+    "text": "Исправленный счёт 52 по заказу ЗП-08, вторая партия: лента клейкая 48 мм × 66 м, 240 рул. по 95 руб. Итого 22 800 руб.",
+    "received_at": "16.11 14:30",
+    "expected_status": "READY_TO_PAY",
+    "expected_payable": 22800
+  },
+  {
+    "id": "math_control",
+    "sender": "«Этикетка-Норд», buh@etiketka-nord.example",
+    "text": "Счёт 125 по ЗП-07, вторая партия: термоэтикетка 100×150, 2 рулона по 1000 шт., цена рулона 1500 руб. Итого 3 500 руб.",
+    "received_at": "16.11 14:30",
+    "expected_status": "MATH_ERROR",
+    "expected_payable": 0
+  }
+]

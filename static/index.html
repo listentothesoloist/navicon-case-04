@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#f5f5f7">
+  <meta name="description" content="Рабочее место бухгалтера: сверка счетов с заказами и приёмкой, разбор расхождений и подготовка платёжного реестра.">
+  <title>Северная ягода — Контроль счетов</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="styles.css?v=hig">
+</head>
+<body>
+  <a class="skip-link" href="#main">Перейти к содержимому</a>
+  <svg class="svg-defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+    <symbol id="i-inbox" viewBox="0 0 24 24"><path d="M4 4h16l2 11v5H2v-5L4 4Z"/><path d="M2 15h6l2 3h4l2-3h6M8 8h8M8 11h5"/></symbol>
+    <symbol id="i-wallet" viewBox="0 0 24 24"><path d="M20 7H5a2 2 0 0 1 0-4h13v4M3 5v14a2 2 0 0 0 2 2h15V7M20 11h-6v6h6"/><path d="M17 14h.01"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="m12 3 2.5 6.5L21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5L12 3ZM20 2v4M18 4h4"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 5v16M3 3h5a4 4 0 0 1 4 3 4 4 0 0 1 4-3h5v16h-5a4 4 0 0 0-4 2 4 4 0 0 0-4-2H3V3Z"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 3v17h17M9 15v-5M14 15V6M19 15v-8"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="m12 3 10 18H2L12 3ZM12 9v5m0 3h.01"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="m12 2 8 3v7c0 5-8 10-8 10S4 17 4 12V5l8-3Z"/><path d="m8 12 3 3 5-6"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 6 9 7 9-7"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 11h18M7 15h3m4 0h3m-10 3h3"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 2H5v20h14V7l-5-5Zm0 0v6h5M8 12h8m-8 4h6"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V3H3v13h5"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6m0-10h.01"/></symbol>
+    <symbol id="i-sort" viewBox="0 0 24 24"><path d="M7 4v16m-4-4 4 4 4-4m6 4V4m-4 4 4-4 4 4"/></symbol>
+    <symbol id="i-sidebar" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M10 4v16M6 8h1m-1 4h1"/></symbol>
+  </defs></svg>
+
+  <div class="app-frame" id="appFrame">
+    <div class="app-nav">
+      <a class="brand" href="#queue" aria-label="Северная ягода — обзор счетов"><span class="brand-mark" aria-hidden="true"></span><span class="brand-copy"><strong>Северная ягода</strong><span>Бухгалтерия</span></span></a>
+      <nav class="nav-tabs" id="appNavigation" aria-label="Основная навигация">
+        <button class="nav-tab active" data-tab="tab-queue" aria-current="page"><svg class="icon" aria-hidden="true"><use href="#i-inbox"/></svg><span>Счета</span></button>
+        <button class="nav-tab" data-tab="tab-registry"><svg class="icon" aria-hidden="true"><use href="#i-wallet"/></svg><span>Реестр</span></button>
+        <button class="nav-tab" data-tab="tab-jury"><svg class="icon" aria-hidden="true"><use href="#i-spark"/></svg><span>Проверка</span></button>
+        <button class="nav-tab" data-tab="tab-reference"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg><span>Справочники</span></button>
+        <button class="nav-tab" data-tab="tab-analytics"><svg class="icon" aria-hidden="true"><use href="#i-chart"/></svg><span>Аналитика</span></button>
+      </nav>
+      <div class="nav-source">
+        <svg class="icon" aria-hidden="true"><use href="#i-file"/></svg>
+        <span class="nav-source-copy"><span>Книга сверки</span><strong id="navSourceName">case04.xlsx</strong></span>
+      </div>
+    </div>
+    <div class="app-shell">
+    <main id="main" tabindex="-1">
+      <header class="page-heading">
+        <div class="view-heading">
+          <button type="button" class="icon-btn sidebar-toggle" id="btnToggleSidebar" aria-controls="appNavigation" aria-expanded="true" aria-label="Свернуть боковую панель" title="Свернуть боковую панель"><svg class="icon" aria-hidden="true"><use href="#i-sidebar"/></svg></button>
+          <div class="heading-copy"><h1 id="pageTitle">Счета поставщиков</h1><p id="pageDescription">Данные на 16 ноября 2026, 12:00 МСК</p></div>
+        </div>
+        <div class="heading-actions">
+          <input type="file" id="xlsxFileInput" accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" hidden>
+          <button type="button" class="btn" id="btnUploadXlsx"><svg class="icon" aria-hidden="true"><use href="#i-file"/></svg><span id="uploadXlsxLabel">Выбрать Excel (.xlsx)</span></button>
+          <button type="button" class="btn" id="btnResetXlsx" hidden>Вернуть case04.xlsx</button>
+          <button class="btn btn-primary" data-goto="tab-jury"><svg class="icon" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>Новое письмо</span></button>
+        </div>
+      </header>
+
+      <div class="xlsx-review" id="xlsxReview" hidden>
+        <p id="xlsxReviewStatus" role="status"></p>
+        <button class="btn btn-sm" type="button" id="btnRetryXlsxReview" hidden>Повторить ИИ-сверку</button>
+      </div>
+      <section id="tab-queue" class="tab-panel active" aria-label="Очередь счетов">
+        <div class="kpi-grid">
+          <button class="kpi-card" data-quick-filter="ALL" title="Показать все документы"><span class="kpi-top"><span class="metric-icon"><svg class="icon" aria-hidden="true"><use href="#i-inbox"/></svg></span>Входящие документы</span><strong class="kpi-value" id="kpiTotalEmails">25 <small>писем</small></strong><span class="kpi-bottom"><span><b id="ordersCount">14</b> заказов · <span id="approvalsCount">6 согласований</span></span></span></button>
+          <button class="kpi-card payable-card" data-quick-filter="READY_TO_PAY" title="Показать счета, прошедшие сверку"><span class="kpi-top"><span class="metric-icon"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span>Готовы в реестр</span><strong class="kpi-value" id="kpiPayableRub">245 700 <small>₽</small></strong><span class="kpi-bottom"><span><b id="readyCount">8</b> счетов прошли сверку</span></span></button>
+          <button class="kpi-card risk-feature" data-quick-filter="ATTENTION" title="Показать документы с расхождениями"><span class="kpi-top"><span class="metric-icon"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg></span>Сумма риска</span><strong class="kpi-value" id="kpiPreventedRub">274 280 <small>₽</small></strong><span class="kpi-bottom"><span><b id="attentionCount">14</b> документов требуют внимания</span></span></button>
+        </div>
+        <div class="queue-workspace">
+        <div class="queue-toolbar">
+          <h2>Очередь документов <span class="count-bubble" id="queueCount">25</span></h2>
+          <div class="filter-pills" id="statusFilterPills" role="group" aria-label="Статус документа"><button class="pill active" data-status="ALL" aria-pressed="true">Все <span id="filterAllCount">25</span></button><button class="pill" data-status="ATTENTION" aria-pressed="false">На проверке <span id="filterAttentionCount">14</span></button><button class="pill" data-status="READY_TO_PAY" aria-pressed="false">В реестр <span id="filterReadyCount">8</span></button><button class="pill" data-status="INFO_LETTER" aria-pressed="false">Инфописьма <span id="filterInfoCount">3</span></button></div>
+          <button class="btn btn-quiet" id="btnExportAudit"><svg class="icon"><use href="#i-download"/></svg>Отчёт сверки</button>
+        </div>
+        <div class="workspace-split" id="queueSplit" data-pane="list">
+          <div class="queue-card"><div class="table-toolbar"><label class="search-control"><svg class="icon"><use href="#i-search"/></svg><input type="search" id="queueSearchInput" placeholder="Поставщик, счёт или заказ…" aria-label="Поиск по очереди счетов"><kbd>/</kbd></label><select id="reasonFilterSelect" aria-label="Тип расхождения"><option value="ALL">Все причины</option><option value="CRITICAL_REQUISITES">Реквизиты</option><option value="DUPLICATE_OR_REPLACED">Дубликаты</option><option value="PRICE_OR_QTY_UNAPPROVED">Цена и количество</option><option value="MATH_ERROR">Ошибка суммы</option><option value="NOT_ACCEPTED_YET">Нет приёмки</option><option value="INFO_LETTER">Инфописьма</option></select><button class="icon-btn" id="btnSortQueue" aria-label="Сортировать по дате: сначала новые" title="Сначала новые"><svg class="icon"><use href="#i-sort"/></svg></button></div>
+            <div class="queue-table-scroll scroll-region" id="queueScroll" tabindex="0" role="region" aria-label="Список счетов"><table class="queue-table"><caption class="sr-only">Входящие счета и письма. Нажмите на документ для разбора.</caption><thead><tr><th scope="col">Документ / поставщик</th><th scope="col">Статус</th><th scope="col" class="number-cell">Сумма</th><th scope="col"><span class="sr-only">Открыть</span></th></tr></thead><tbody id="queueTableBody"></tbody></table><div class="empty-state" id="queueEmptyState" hidden><svg class="icon"><use href="#i-search"/></svg><h3>Ничего не найдено</h3><p>Попробуйте другой запрос или сбросьте фильтры.</p><button class="btn" id="btnResetFilters">Сбросить фильтры</button></div></div>
+            <div class="table-footer"><span id="queueResultsLabel" role="status">Показано 25 из 25 документов</span><span>Все суммы без НДС</span></div>
+          </div>
+          <aside class="inspector-card scroll-region" id="inspectorPanel" tabindex="0" aria-label="Разбор выбранного документа" aria-live="polite"></aside>
+        </div>
+        </div>
+      </section>
+
+      <section id="tab-registry" class="tab-panel" aria-label="Платёжный реестр" hidden>
+        <div class="section-grid-2 registry-summary"><div class="panel-card"><div class="panel-eyebrow">ПРОЕКТ РЕЕСТРА</div><h2 id="registryTotalLabel">245 700 ₽</h2><p id="registryIntroText">8 счетов прошли сверку с заказом и приёмкой. Перед выгрузкой подтвердите, что они ещё не оплачены.</p></div><div class="panel-card registry-check-card"><div class="panel-eyebrow">ПОДТВЕРЖДЕНО ПО ВЫПИСКЕ</div><h2 id="treasurerVerifiedTotal">0 ₽ · 0 из 8</h2><p>Отметки действуют в текущем сеансе. Банковской выписки в данных кейса нет.</p><button class="btn btn-primary" id="btnExportRegistry" disabled><svg class="icon"><use href="#i-download"/></svg>Скачать подтверждённые счета</button></div></div>
+        <div class="segment-control" data-segments role="group" aria-label="Состояние счетов в реестре">
+          <button class="segment active" data-show-pane="registry-ready" aria-controls="registry-ready" aria-pressed="true">Готовы к включению</button>
+          <button class="segment" data-show-pane="registry-blocked" aria-controls="registry-blocked" aria-pressed="false">Ожидают решения <span id="blockedCount">14</span></button>
+        </div>
+        <div class="table-wrapper scroll-region content-pane" id="registry-ready" tabindex="0" role="region" aria-label="Счета для сверки выписки"><table><caption class="sr-only">Счета, прошедшие сверку</caption><thead><tr><th>Документ</th><th>Поставщик / материал</th><th>Заказ / основание</th><th>Принято</th><th class="number-cell">К оплате</th><th>Сверка выписки</th></tr></thead><tbody id="registryTableBody"></tbody></table></div>
+        <div class="table-wrapper scroll-region content-pane" id="registry-blocked" tabindex="0" role="region" aria-label="Счета с расхождениями" hidden><table><caption class="sr-only">Счета с расхождениями</caption><thead><tr><th>Документ</th><th>Поставщик</th><th>Причина</th><th class="number-cell">Риск</th><th>Следующий шаг</th></tr></thead><tbody id="blockedTableBody"></tbody></table></div>
+      </section>
+
+      <section id="tab-jury" class="tab-panel" aria-label="Проверка нового письма" hidden>
+        <div class="segment-control jury-tabs" role="group" aria-label="Проверка письма">
+          <button class="segment active" id="btnJuryEditor" aria-controls="juryEditor" aria-pressed="true">Письмо</button>
+          <button class="segment" id="btnJuryResult" aria-controls="juryResultContainer" aria-pressed="false">Результат</button>
+        </div>
+        <div class="section-grid-2 jury-grid" id="jurySplit" data-pane="editor"><div class="panel-card jury-editor scroll-region" id="juryEditor" tabindex="0" role="region" aria-label="Письмо для сверки"><div class="panel-heading"><span class="kpi-icon green"><svg class="icon"><use href="#i-mail"/></svg></span><div><h2>Новое письмо</h2><p>Вставьте текст счёта или выберите пример</p></div></div><form id="juryCustomForm"><div class="form-field"><label for="juryPresetSelect">Примеры для проверки</label><select id="juryPresetSelect"><option value="">Свой пример</option></select></div><div class="sender-fields"><div class="form-field"><label for="jurySenderInput">Отправитель</label><input type="text" id="jurySenderInput" value="«Лентапром», schet@lentaprom.example" required></div><div class="form-field"><label for="juryDateInput">Дата и время получения</label><input type="text" id="juryDateInput" value="16.11 14:30" required></div></div><div class="form-field"><label for="juryTextInput">Текст письма или счёта</label><textarea id="juryTextInput" rows="5" required>Исправленный счёт 52 по заказу ЗП-08, вторая партия: лента клейкая 48 мм × 66 м, 240 рул. по 95 руб. Итого 22 800 руб. В прошлой версии была опечатка в итоговой сумме.</textarea></div><button type="submit" class="btn btn-primary full-width" id="btnAnalyze"><svg class="icon"><use href="#i-spark"/></svg>Выполнить сверку</button>
+        <section id="aiProposal" class="ai-proposal" aria-labelledby="aiTitle" hidden>
+          <h3 id="aiTitle">Подтвердите поля счёта</h3>
+          <dl id="aiFields"></dl>
+          <button type="button" class="btn btn-primary full-width" id="btnAiConfirm" disabled>Подтвердить и сверить</button>
+        </section>
+        <p class="form-note" id="juryEngineStatus" role="status">Проверка по заказам, приёмке и правилам кейса</p></form></div><div class="inspector-card jury-result scroll-region" id="juryResultContainer" tabindex="0" role="region" aria-label="Результат проверки письма" aria-live="polite"></div></div>
+      </section>
+
+      <section id="tab-reference" class="tab-panel" aria-label="Справочники" hidden>
+        <div class="segment-control" data-segments role="group" aria-label="Источник данных"><button class="segment active" data-show-pane="reference-rules" aria-controls="reference-rules" aria-pressed="true">Правила <span id="refRulesCount">9</span></button><button class="segment" data-show-pane="reference-orders" aria-controls="reference-orders" aria-pressed="false">Заказы <span id="refOrdersCount">14</span></button><button class="segment" data-show-pane="reference-approvals" aria-controls="reference-approvals" aria-pressed="false">Согласования <span id="refApprovalsCount">6</span></button></div>
+        <div class="reference-pane content-pane scroll-region" id="reference-rules" tabindex="0" role="region" aria-label="Правила проверки"><div class="rules-grid" id="rulesCardsGrid"></div></div>
+        <div class="reference-pane content-pane table-wrapper scroll-region" id="reference-orders" tabindex="0" role="region" aria-label="Заказы и приёмка" hidden><table><caption>Заказы и приёмка · выгрузка на 16 ноября 2026, 12:00</caption><thead><tr><th>Заказ</th><th>Поставщик / закупщик</th><th>Материал</th><th>Заказано</th><th>Принято</th><th>Цена</th><th>Согласование</th></tr></thead><tbody id="ordersTableBody"></tbody></table></div>
+        <div class="reference-pane content-pane table-wrapper scroll-region" id="reference-approvals" tabindex="0" role="region" aria-label="Согласования" hidden><table><caption>Изменения заказов · данные Directum RX из кейса</caption><thead><tr><th>Документ</th><th>Заказ</th><th>Изменение</th><th>Статус</th><th>Подписал</th></tr></thead><tbody id="approvalsTableBody"></tbody></table></div>
+        <p class="source-note" id="sourceNoteText"><svg class="icon"><use href="#i-file"/></svg>Источник: case04.xlsx · учебная выгрузка, без подключения к рабочим системам</p>
+      </section>
+
+      <section id="tab-analytics" class="tab-panel" aria-label="Аналитика сверки" hidden>
+        <div class="segment-control" data-segments role="group" aria-label="Раздел аналитики">
+          <button class="segment active" data-show-pane="analytics-overview" aria-controls="analytics-overview" aria-pressed="true">Обзор</button>
+          <button class="segment" data-show-pane="analytics-risks" aria-controls="analytics-risks" aria-pressed="false">Риски</button>
+          <button class="segment" data-show-pane="analytics-economics" aria-controls="analytics-economics" aria-pressed="false">Оценка времени</button>
+        </div>
+        <div class="content-pane scroll-region analytics-overview" id="analytics-overview" tabindex="0" role="region" aria-label="Обзор очереди">
+          <div class="kpi-card chart-card analytics-flow"><div class="kpi-top">Входящий поток <span class="chart-period">По дням</span></div><div class="chart-legend"><span><i></i>Все письма</span><span><i class="attention-dot"></i>Требуют внимания</span></div><div class="daily-chart" id="dailyChart" role="img" aria-label="Количество входящих писем по дням"></div><div class="chart-caption"><span>Дата получения</span><strong id="peakDayLabel"></strong></div></div>
+          <div class="panel-card"><div class="panel-eyebrow">СОСТАВ ОЧЕРЕДИ</div><h2>Что показала сверка</h2><p id="analyticsSummaryText">8 из 25 документов готовы в проект реестра. Для 14 нужны дополнительные действия, ещё 3 — информационные письма.</p><div class="distribution-bar" id="distributionBar" aria-hidden="true"></div><div id="analyticsBarsContainer"></div></div>
+        </div>
+        <div class="content-pane scroll-region analytics-risks" id="analytics-risks" tabindex="0" role="region" aria-label="Расшифровка рисков" hidden>
+          <div class="section-title"><h2>Из чего складывается сумма риска</h2><span class="muted">Приостановленные суммы не равны фактической экономии</span></div><div class="risk-grid" id="riskBreakdown"></div>
+        </div>
+        <div class="content-pane scroll-region analytics-economics" id="analytics-economics" tabindex="0" role="region" aria-label="Оценка времени" hidden>
+          <div class="panel-card"><div class="panel-eyebrow">ОЦЕНКА ЭКОНОМИИ ВРЕМЕНИ</div><h2>Меньше ручной работы</h2><p>Модель эффекта при сокращении разбора до 1,5 минуты. Это допущение для пилота, а не измеренный результат.</p><div class="roi-controls"><label for="roiInvoicesRange">Счетов в месяц <strong id="roiInvoicesVal"></strong></label><input type="range" id="roiInvoicesRange" min="80" max="600" step="20" value="160"><label for="roiMinutesRange">Минут на ручной разбор <strong id="roiMinutesVal"></strong></label><input type="range" id="roiMinutesRange" min="8" max="25" step="1" value="15"><label for="roiRateRange">Стоимость часа работы <strong id="roiRateVal"></strong></label><input type="range" id="roiRateRange" min="700" max="2500" step="100" value="1200"></div><div class="roi-result"><span>Потенциально освободится</span><strong id="roiSavedHours"></strong><span>Стоимость этого времени за год</span><b id="roiSavedPayroll"></b></div></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  </div>
+
+  <dialog id="messageModal" aria-labelledby="modalTitle"><div class="dialog-header"><div><div class="eyebrow">СЛЕДУЮЩИЙ ШАГ</div><h2 id="modalTitle">Черновик запроса</h2></div><form method="dialog"><button class="icon-btn" aria-label="Закрыть"><svg class="icon"><use href="#i-close"/></svg></button></form></div><div class="dialog-body"><div class="draft-meta"><span>Кому</span><strong id="modalRecipientName"></strong><span>Роль</span><span id="modalRecipientRole"></span><span>Тема</span><strong id="modalSubject"></strong></div><pre id="modalBodyText" tabindex="0"></pre><div class="dialog-footer"><span class="muted">Текст можно скопировать и отправить из почты.</span><button class="btn btn-primary" id="btnCopyMessage"><svg class="icon"><use href="#i-copy"/></svg>Скопировать</button></div><p id="copyConfirmToast" role="status"></p></div></dialog>
+  <div class="toast" id="appToast" role="status" hidden></div>
+  <script src="data_bundle.js"></script>
+  <script src="app.js?v=hig"></script>
+</body>
+</html>
